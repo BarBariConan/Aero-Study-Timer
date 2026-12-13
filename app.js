@@ -45,3 +45,36 @@ const resetTimer = () => {
 start.addEventListener("click", startTimer);
 stop.addEventListener("click", stopTimer);
 reset.addEventListener("click", resetTimer);
+
+const container = document.getElementById("aero-bubbles");
+const BUBBLE_COUNT = 18;
+
+function randomizeBubble(bubble, initial = false) {
+  const size = 28 + Math.random() * 82;
+  const duration = 7 + Math.random() * 9;
+
+  bubble.classList.remove("is-popping");
+  bubble.style.setProperty("--size", `${size.toFixed(1)}px`);
+  bubble.style.setProperty("--x", `${(Math.random() * 96).toFixed(2)}%`);
+  bubble.style.setProperty("--duration", `${duration.toFixed(2)}s`);
+  bubble.style.setProperty("--sway-duration", `${(2.4 + Math.random() * 2.8).toFixed(2)}s`);
+  bubble.style.setProperty("--drift", `${(12 + Math.random() * 28).toFixed(1)}px`);
+  bubble.style.setProperty(
+    "--delay",
+    initial ? `${(-Math.random() * duration).toFixed(2)}s` : "0s"
+  );
+}
+
+for (let i = 0; i < BUBBLE_COUNT; i++) {
+  const bubble = document.createElement("span");
+  bubble.className = "aero-bubble";
+  randomizeBubble(bubble, true);
+
+  bubble.addEventListener("click", () => {
+    if (bubble.classList.contains("is-popping")) return;
+    bubble.classList.add("is-popping");
+    setTimeout(() => randomizeBubble(bubble, false), 190);
+  });
+
+  container.appendChild(bubble);
+}
