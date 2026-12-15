@@ -78,3 +78,65 @@ for (let i = 0; i < BUBBLE_COUNT; i++) {
 
   container.appendChild(bubble);
 }
+
+const PLAYLIST_ID = "PLNoJ-jBBofgR_EJkFMaXmKCLm9TtdAYTw";
+
+const ytScript = document.createElement("script");
+ytScript.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(ytScript);
+
+let player;
+let isReady = false;
+const playPauseBtn = document.getElementById("play-pause");
+const trackTitle = document.getElementById("track-title");
+const vinyl = document.getElementById("vinyl");
+
+window.onYouTubeIframeAPIReady = () => {
+    player = new YT.Player("yt-player", {
+        height: "1",
+        width: "1",
+        playerVars: {
+            listType: "playlist",
+            list: PLAYLIST_ID,
+            rel: 0
+        },
+        events: {
+            onReady: (event) => {
+                isReady = true;
+                event.target.cuePlaylist({ list: PLAYLIST_ID });
+                trackTitle.textContent = "Playlist ready";
+            },
+            onStateChange: (event) => {
+                const isPlaying = event.data === YT.PlayerState.PLAYING;
+                playPauseBtn.textContent = isPlaying ? "⏸" : "▶";
+                vinyl.classList.toggle("is-spinning", isPlaying);
+
+                const data = player.getVideoData();
+                if (data && data.title) {
+                    trackTitle.textContent = data.title;
+                }
+            },
+            onError: () => {
+                trackTitle.textContent = "Playlist unavailable (check ID or run via Live Server)";
+            }
+        }
+    });
+};
+
+playPauseBtn.addEventListener("click", () => {
+    if (!isReady || !player) return;
+    const state = player.getPlayerState();
+    if (state === YT.PlayerState.PLAYING) {
+        player.pauseVideo();
+    } else {
+        player.playVideo();
+    }
+});
+
+document.getElementById("next-track").addEventListener("click", () => {
+    if (isReady && player) player.nextVideo();
+});
+
+document.getElementById("prev-track").addEventListener("click", () => {
+    if (isReady && player) player.previousVideo();
+});

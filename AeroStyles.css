@@ -189,7 +189,6 @@ button:hover{
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.25em;
 }
 
 .vinyl {
@@ -248,15 +247,6 @@ button:hover{
   to {
     transform: rotate(360deg);
   }
-}
-
-#yt-player {
-  font-size: 1em;
-  max-width: 340px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  opacity: 0.9;
 }
 
 .music-controls {
