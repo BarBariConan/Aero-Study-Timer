@@ -21,6 +21,11 @@
             <button id="reset">Reset</button>
         </div>
 
+        <div class="mode-pills" role="group" aria-label="Timer modes">
+            <button class="mode-pill is-active" id="focus-mode" data-minutes="25" type="button">Focus</button>
+            <button class="mode-pill" id="break-mode" data-minutes="5" type="button">Break</button>
+        </div>
+
         <div class="music-player">
             <div class="player-visual">
                 <div class="vinyl" id="vinyl" aria-hidden="true"></div>
@@ -36,6 +41,7 @@
     </div>
 
     <div id="aero-bubbles" aria-hidden="true"></div>    
+
 
     <script src="app.js"></script>
 </body>
