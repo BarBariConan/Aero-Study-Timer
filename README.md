@@ -10,3 +10,7 @@ FEATURES:
 - Spinning vinyl
 - Attached yt playlist with, start/stop, previous and next buttons
 - Aero gloss
+
+used super minor ai help to bugfix.
+
+![alt text](image.png)
