@@ -2,8 +2,10 @@ const start = document.getElementById("start");
 const stop = document.getElementById("stop");
 const reset = document.getElementById("reset");
 const timer = document.getElementById("timer");
+const modePills = document.querySelectorAll(".mode-pill");
 
-let timeLeft = 1500;
+let currentDuration = 1500;
+let timeLeft = currentDuration;
 let interval = null;
 
 const updateTimer = () => {
@@ -24,7 +26,7 @@ const startTimer = () => {
             clearInterval(interval);
             interval = null;
             alert("Time's up!");
-            timeLeft = 1500;
+            timeLeft = currentDuration;
             updateTimer();
         }
     }, 1000);
@@ -38,9 +40,24 @@ const stopTimer = () => {
 const resetTimer = () => {
     clearInterval(interval);
     interval = null;
-    timeLeft = 1500;
+    timeLeft = currentDuration;
     updateTimer();
 };
+
+const setMode = (pill) => {
+    modePills.forEach((btn) => btn.classList.remove("is-active"));
+    pill.classList.add("is-active");
+
+    const minutes = Number(pill.dataset.minutes);
+    currentDuration = minutes * 60;
+
+    document.body.classList.toggle("break-mode", pill.id === "break-mode");
+    resetTimer();
+};
+
+modePills.forEach((pill) => {
+    pill.addEventListener("click", () => setMode(pill));
+});
 
 start.addEventListener("click", startTimer);
 stop.addEventListener("click", stopTimer);
